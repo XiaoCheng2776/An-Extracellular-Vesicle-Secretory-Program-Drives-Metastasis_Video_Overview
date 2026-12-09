@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Watch a brief captioned video overview of An Extracellular Vesicle Secretory Program Drives Metastasis.">
+  <meta name="theme-color" content="#143b3c">
+  <title>An Extracellular Vesicle Secretory Program Drives Metastasis | Video overview</title>
+  <style>
+    :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; color: #172b30; background: #f6f8f9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(1080px, calc(100% - 48px)); margin: 48px auto 32px; }
+    .eyebrow { color: #226367; font-size: .875rem; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; margin: 0 0 16px; }
+    h1 { font-size: clamp(1.6rem, 3.5vw, 2.5rem); line-height: 1.17; font-weight: 650; letter-spacing: -.025em; max-width: 970px; margin: 0 0 20px; }
+    .details { display: flex; gap: 12px 24px; flex-wrap: wrap; font-size: .9375rem; color: #52646a; margin-bottom: 24px; }
+    .player { position: relative; overflow: hidden; border: 1px solid #dce4e6; border-radius: 14px; background: #fff; box-shadow: 0 12px 40px #1735390b; aspect-ratio: 16 / 9; }
+    video { display: block; width: 100%; height: 100%; background: #fff; object-fit: contain; }
+    #start { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; gap: 12px; align-items: center; justify-content: center; white-space: nowrap; border: 1px solid #fff8; border-radius: 999px; background: #143b3c; color: white; padding: 17px 25px; font: inherit; font-weight: 600; font-size: 1rem; box-shadow: 0 5px 28px #0002; cursor: pointer; }
+    #start:hover { background: #20585a; }
+    #start:focus-visible, a:focus-visible { outline: 3px solid #c4557b; outline-offset: 5px; }
+    #start[hidden] { display: none; }
+    #start svg { width: 20px; height: 20px; fill: currentColor; }
+    .below { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 18px; flex-wrap: wrap; }
+    .note { margin: 0; color: #52646a; font-size: .9375rem; line-height: 1.6; }
+    a { color: #226367; text-underline-offset: 4px; }
+    .download { font-size: .9375rem; white-space: nowrap; }
+    #error { color: #8b2644; margin: 12px 0 0; line-height: 1.5; }
+    footer { margin-top: 34px; padding-top: 18px; border-top: 1px solid #dce4e6; font-size: .875rem; color: #68777b; }
+    @media (max-width: 600px) { main { width: calc(100% - 28px); margin-top: 28px; } h1 { line-height: 1.23; } .details { gap: 8px 16px; margin-bottom: 20px; } .player { border-radius: 8px; } #start { padding: 13px 18px; } footer { margin-top: 26px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Study video overview</p>
+    <h1>An Extracellular Vesicle Secretory Program Drives Metastasis</h1>
+    <div class="details" aria-label="Video details"><span>2 min 42 sec</span><span>English captions</span><span>No audio</span></div>
+    <div class="player">
+      <video id="video" controls playsinline preload="metadata" poster="poster.jpg" aria-label="Captioned whiteboard overview of the study, with no audio">
+        <source src="EV_metastasis_whiteboard_caption_only_seed_soil.mp4" type="video/mp4">
+        Your browser cannot play this video. <a href="EV_metastasis_whiteboard_caption_only_seed_soil.mp4">Open the MP4 video</a>.
+      </video>
+      <button id="start" type="button" aria-label="Play video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5v17L21 12z"/></svg><span>Watch video</span></button>
+    </div>
+    <p id="error" role="status" hidden></p>
+    <div class="below">
+      <p class="note">Captions are included in the video. Use the player controls to pause, seek, or enter full screen.</p>
+      <a class="download" href="EV_metastasis_whiteboard_caption_only_seed_soil.mp4" download>Download MP4</a>
+    </div>
+    <footer><a href="https://github.com/XiaoCheng2776/An-Extracellular-Vesicle-Secretory-Program-Drives-Metastasis_Video_Overview">Video repository</a></footer>
+  </main>
+  <script>
+    const video = document.getElementById('video');
+    const start = document.getElementById('start');
+    const error = document.getElementById('error');
+    start.hidden = false;
+    start.addEventListener('click', async () => {
+      error.hidden = true;
+      if (video.ended) video.currentTime = 0;
+      try { await video.play(); } catch (_) {
+        error.textContent = 'Use the play button in the video controls. If playback is unavailable in this browser, you can open the MP4 using the download link below.';
+        error.hidden = false;
+      }
+    });
+    video.addEventListener('play', () => { start.hidden = true; error.hidden = true; });
+    video.addEventListener('ended', () => { start.hidden = false; start.querySelector('span').textContent = 'Watch again'; });
+    video.addEventListener('error', () => { error.textContent = 'The video could not load. Please refresh the page or use the download link below.'; error.hidden = false; });
+  </script>
+</body>
+</html>
